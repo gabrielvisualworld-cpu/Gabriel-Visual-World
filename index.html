@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Gabriel Visual World | Professional 2D & 3D Animation Studio</title>
+  <title>Gabriel Visual World | Professional 2D &amp; 3D Animation Studio</title>
 
   <meta name="description" content="Gabriel Visual World creates professional 2D animation, 3D product animation, motion graphics, logo animation, explainer videos and commercial animations for brands worldwide.">
 
   <meta name="keywords" content="Gabriel Visual World, animation studio, 2D animation, 3D animation, motion graphics, logo animation, explainer videos, product animation, commercial animation, social media animation">
 
   <meta name="author" content="Gabriel Eric">
-
   <meta name="theme-color" content="#080910">
 
   <meta property="og:title" content="Gabriel Visual World | Ideas Deserve to Be Seen in Motion">
@@ -35,7 +33,7 @@
       --white: #F8F7FC;
       --grey: #AEB1C3;
       --card: #11121d;
-      --border: rgba(255,255,255,0.09);
+      --border: rgba(255, 255, 255, 0.09);
       --gradient: linear-gradient(110deg, #A66BFF, #61DCF5);
     }
 
@@ -43,7 +41,11 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
       scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -59,12 +61,16 @@
       color: inherit;
     }
 
-    img, video {
+    img,
+    video {
       max-width: 100%;
       display: block;
     }
 
-    button, input, textarea {
+    button,
+    input,
+    textarea,
+    select {
       font: inherit;
     }
 
@@ -78,7 +84,7 @@
     }
 
     .section-label {
-      color: var(--cyan);
+      color: var(--white);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 3px;
@@ -128,11 +134,12 @@
 
     .btn-primary:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 35px rgba(166,107,255,0.22);
+      box-shadow: 0 12px 35px rgba(166, 107, 255, 0.22);
     }
 
     .btn-outline {
-      border-color: rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.45);
       color: var(--white);
     }
 
@@ -140,6 +147,12 @@
       border-color: var(--cyan);
       color: var(--cyan);
       transform: translateY(-4px);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 5px;
     }
 
     /* NAVIGATION */
@@ -150,9 +163,9 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(8,9,16,0.88);
+      background: rgba(8, 9, 16, 0.88);
       backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     nav {
@@ -162,6 +175,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
@@ -178,6 +192,7 @@
       height: 46px;
       object-fit: contain;
       border-radius: 8px;
+      flex-shrink: 0;
     }
 
     .brand span {
@@ -196,6 +211,7 @@
       font-size: 13px;
       font-weight: 600;
       transition: 0.3s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -216,6 +232,7 @@
       color: white;
       font-size: 27px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* HERO */
@@ -228,7 +245,12 @@
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(90deg, rgba(8,9,16,0.96) 0%, rgba(8,9,16,0.83) 48%, rgba(8,9,16,0.55) 100%),
+        linear-gradient(
+          90deg,
+          rgba(8, 9, 16, 0.96) 0%,
+          rgba(8, 9, 16, 0.83) 48%,
+          rgba(8, 9, 16, 0.55) 100%
+        ),
         url("banner.png") center/cover no-repeat;
     }
 
@@ -253,9 +275,9 @@
 
     .hero-tag {
       display: inline-block;
-      color: var(--cyan);
-      border: 1px solid rgba(97,220,245,0.35);
-      background: rgba(97,220,245,0.07);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
       border-radius: 30px;
       padding: 8px 15px;
       font-size: 11px;
@@ -320,7 +342,11 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, rgba(8,9,16,0.2), transparent);
+      background: linear-gradient(
+        0deg,
+        rgba(8, 9, 16, 0.2),
+        transparent
+      );
       pointer-events: none;
     }
 
@@ -349,22 +375,22 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
     .service-card {
       background: var(--card);
       padding: 30px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       transition: 0.3s ease;
     }
 
     .service-card:hover {
       transform: translateY(-7px);
-      border-color: rgba(166,107,255,0.65);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      border-color: rgba(166, 107, 255, 0.65);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
     }
 
     .service-icon {
@@ -373,8 +399,13 @@
       display: grid;
       place-items: center;
       border-radius: 12px;
-      background: rgba(166,107,255,0.13);
-      color: var(--cyan);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.13),
+        rgba(166, 107, 255, 0.12)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
       font-size: 23px;
       margin-bottom: 20px;
     }
@@ -428,13 +459,14 @@
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
     .portfolio-card {
+      min-width: 0;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       overflow: hidden;
       transition: 0.3s ease;
@@ -442,7 +474,7 @@
 
     .portfolio-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(97,220,245,0.45);
+      border-color: rgba(97, 220, 245, 0.45);
     }
 
     .portfolio-card.hidden {
@@ -471,9 +503,9 @@
       position: absolute;
       top: 13px;
       left: 13px;
-      background: rgba(8,9,16,0.85);
+      background: rgba(8, 9, 16, 0.85);
       color: var(--cyan);
-      border: 1px solid rgba(97,220,245,0.25);
+      border: 1px solid rgba(97, 220, 245, 0.25);
       border-radius: 30px;
       padding: 5px 11px;
       font-size: 10px;
@@ -497,41 +529,47 @@
       font-size: 13px;
     }
 
-    /* SHOWREEL */
+    /* SHOWREEL / GROUPED VIDEO SAMPLES */
 
     .showreel-section {
       background:
-        radial-gradient(circle at 20% 30%, rgba(166,107,255,0.12), transparent 40%),
+        radial-gradient(
+          circle at 20% 30%,
+          rgba(166, 107, 255, 0.12),
+          transparent 40%
+        ),
         #0c0d17;
     }
 
-    .showreel-wrap {
-      max-width: 900px;
-      margin: 38px auto 0;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(166,107,255,0.35);
-      box-shadow: 0 20px 70px rgba(0,0,0,0.4);
-      background: #11121d;
+    .video-samples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 38px;
     }
 
-    .showreel-wrap video {
-      width: 100%;
-      max-height: 540px;
-      background: #000;
+    .video-sample-card .portfolio-media video {
+      object-fit: contain;
+      background: #080910;
+    }
+
+    .video-sample-card .media-tag {
+      background: rgba(248, 247, 252, 0.95);
+      color: #11121d;
+      border-color: rgba(255, 255, 255, 0.8);
     }
 
     /* PROCESS */
 
     .process-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       margin-top: 40px;
     }
 
     .process-card {
-      border-top: 2px solid var(--purple);
+      border-top: 2px solid var(--white);
       background: var(--card);
       padding: 25px 20px;
       border-radius: 0 0 10px 10px;
@@ -556,13 +594,21 @@
       color: var(--grey);
     }
 
-    /* CTA */
+    /* CALL TO ACTION */
 
     .cta {
       padding: 80px 0;
       background:
-        radial-gradient(circle at 80% 20%, rgba(97,220,245,0.14), transparent 35%),
-        radial-gradient(circle at 10% 80%, rgba(166,107,255,0.18), transparent 40%),
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(97, 220, 245, 0.14),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 10% 80%,
+          rgba(166, 107, 255, 0.18),
+          transparent 40%
+        ),
         #10111c;
       text-align: center;
     }
@@ -584,7 +630,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: 55px;
       margin-top: 40px;
     }
@@ -597,13 +643,13 @@
 
     .contact-item {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 20px;
       border-radius: 10px;
     }
 
     .contact-item small {
-      color: var(--cyan);
+      color: var(--white);
       display: block;
       font-size: 11px;
       font-weight: 800;
@@ -623,7 +669,7 @@
 
     .contact-form {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 30px;
       border-radius: 13px;
     }
@@ -667,10 +713,118 @@
       margin-top: 12px;
     }
 
+    /* CLIENT REVIEWS AND POLICIES */
+
+    .review-policy-section {
+      background: #f8f7fc;
+      color: #171725;
+    }
+
+    .review-policy-section .section-label {
+      color: #6f42b8;
+    }
+
+    .review-policy-section .section-title {
+      color: #171725;
+    }
+
+    .review-policy-section .section-description,
+    .review-policy-section .review-intro {
+      color: #555568;
+    }
+
+    .review-policy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 38px;
+    }
+
+    .review-card,
+    .policy-card {
+      background: #ffffff;
+      border: 1px solid #e6e3ee;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(20, 16, 35, 0.06);
+    }
+
+    .review-card h3,
+    .policy-card h3 {
+      color: #171725;
+      font-family: 'Outfit', sans-serif;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .review-card p,
+    .policy-card p,
+    .policy-card li {
+      color: #555568;
+      font-size: 14px;
+    }
+
+    .policy-card ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .policy-card li {
+      margin: 8px 0;
+    }
+
+    .review-form .form-group label {
+      color: #333346;
+    }
+
+    .review-form .form-group input,
+    .review-form .form-group textarea,
+    .review-form .form-group select {
+      width: 100%;
+      padding: 13px 15px;
+      background: #ffffff;
+      color: #171725;
+      border: 1px solid #d9d5e3;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .review-form .form-group input:focus,
+    .review-form .form-group textarea:focus,
+    .review-form .form-group select:focus {
+      border-color: #8b5bd1;
+    }
+
+    .review-form .form-group textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .review-card .review-note {
+      color: #666579;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      color: #ffffff;
+    }
+
+    .policy-card .policy-disclaimer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #666579;
+    }
+
+    .review-policy-section a:focus-visible,
+    .review-policy-section button:focus-visible {
+      outline-color: #6f42b8;
+    }
+
     /* FOOTER */
 
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
       background: #06070d;
       padding: 35px 0;
     }
@@ -696,6 +850,7 @@
     .footer-copy {
       color: var(--grey);
       font-size: 12px;
+      overflow-wrap: anywhere;
     }
 
     .footer-links {
@@ -740,43 +895,27 @@
       visibility: visible;
     }
 
-    /* ANIMATIONS */
+    /* SCROLL ANIMATIONS */
 
     .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal.reveal-pending {
       opacity: 0;
       transform: translateY(25px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    .reveal.visible {
+    .reveal.reveal-pending.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     /* RESPONSIVE DESIGN */
 
-    @media (max-width: 900px) {
-      .nav-links {
-        gap: 15px;
-      }
-
-      .services-grid,
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .process-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 700px) {
+    @media (max-width: 1100px) {
       nav {
         height: 72px;
       }
@@ -790,6 +929,8 @@
         top: 72px;
         left: 0;
         width: 100%;
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
         padding: 25px 5%;
         background: #0b0c15;
         border-bottom: 1px solid var(--border);
@@ -802,7 +943,27 @@
       .nav-links.open {
         display: flex;
       }
+    }
 
+    @media (max-width: 900px) {
+      .services-grid,
+      .portfolio-grid,
+      .video-samples-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
       .hero {
         min-height: 690px;
         padding-top: 125px;
@@ -822,12 +983,10 @@
       }
 
       .services-grid,
-      .portfolio-grid {
+      .portfolio-grid,
+      .video-samples-grid,
+      .review-policy-grid {
         grid-template-columns: 1fr;
-      }
-
-      .process-grid {
-        grid-template-columns: 1fr 1fr;
       }
 
       .footer-content {
@@ -837,6 +996,16 @@
     }
 
     @media (max-width: 420px) {
+      .brand {
+        font-size: 15px;
+        gap: 8px;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
       .process-grid {
         grid-template-columns: 1fr;
       }
@@ -856,13 +1025,15 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
 
-      .reveal {
+      .reveal.reveal-pending {
         opacity: 1;
         transform: none;
       }
@@ -875,13 +1046,20 @@
   <!-- NAVIGATION -->
 
   <header>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#home" class="brand">
         <img src="logo.png" alt="Gabriel Visual World logo">
         <div>GABRIEL <span>VISUAL WORLD</span></div>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
         ☰
       </button>
 
@@ -890,12 +1068,15 @@
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#policies">Policies</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#contact" class="nav-cta">Start a Project ↗</a></li>
+        <li>
+          <a href="#contact" class="nav-cta">Start a Project ↗</a>
+        </li>
       </ul>
     </nav>
   </header>
-
 
   <!-- HERO SECTION -->
 
@@ -906,7 +1087,8 @@
         <span class="hero-tag">CREATIVE ANIMATION STUDIO</span>
 
         <h1>
-          Ideas Deserve to Be Seen in <span class="gradient-text">Motion.</span>
+          Ideas Deserve to Be Seen in
+          <span class="gradient-text">Motion.</span>
         </h1>
 
         <p>
@@ -916,18 +1098,23 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="#portfolio" class="btn btn-primary">Explore Our Work ↗</a>
-          <a href="#contact" class="btn btn-outline">Start a Project</a>
+          <a href="#portfolio" class="btn btn-primary">
+            Explore Our Work ↗
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Start a Project
+          </a>
         </div>
 
         <div class="hero-note">
-          2D ANIMATION &nbsp; • &nbsp; 3D ANIMATION &nbsp; • &nbsp; MOTION DESIGN
+          2D ANIMATION &nbsp; • &nbsp; 3D ANIMATION
+          &nbsp; • &nbsp; MOTION DESIGN
         </div>
 
       </div>
     </div>
   </section>
-
 
   <!-- ABOUT SECTION -->
 
@@ -935,14 +1122,18 @@
     <div class="container about-grid">
 
       <div class="about-image reveal">
-        <img src="banner.png" alt="Gabriel Visual World creative animation studio">
+        <img
+          src="i.jpeg"
+          alt="Gabriel Eric, founder of Gabriel Visual World"
+        >
       </div>
 
       <div class="about-text reveal">
         <span class="section-label">ABOUT THE FOUNDER</span>
 
         <h2 class="section-title">
-          Creativity Meets <span class="gradient-text">Storytelling.</span>
+          Creativity Meets
+          <span class="gradient-text">Storytelling.</span>
         </h2>
 
         <p>
@@ -964,14 +1155,16 @@
         </p>
 
         <div class="about-signature">Gabriel Eric</div>
-        <p>Founder & Creative Animator</p>
 
-        <a href="#contact" class="btn btn-outline">Let's Work Together ↗</a>
+        <p>Founder &amp; Creative Animator</p>
+
+        <a href="#contact" class="btn btn-outline">
+          Let's Work Together ↗
+        </a>
       </div>
 
     </div>
   </section>
-
 
   <!-- SERVICES SECTION -->
 
@@ -982,7 +1175,8 @@
         <span class="section-label">WHAT WE DO</span>
 
         <h2 class="section-title">
-          Creative Services That <span class="gradient-text">Move Brands.</span>
+          Creative Services That
+          <span class="gradient-text">Move Brands.</span>
         </h2>
 
         <p class="section-description">
@@ -996,61 +1190,87 @@
         <div class="service-card reveal">
           <div class="service-icon">✦</div>
           <h3>2D Animation</h3>
-          <p>Creative 2D animation that makes stories, concepts and messages easy to understand.</p>
+          <p>
+            Creative 2D animation that makes stories, concepts
+            and messages easy to understand.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">◈</div>
           <h3>3D Animation</h3>
-          <p>Beautiful 3D visuals and product animations designed to showcase ideas with depth.</p>
+          <p>
+            Beautiful 3D visuals and product animations designed
+            to showcase ideas with depth.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">✧</div>
           <h3>Motion Graphics</h3>
-          <p>Dynamic motion graphics that bring information, designs and brand messages to life.</p>
+          <p>
+            Dynamic motion graphics that bring information,
+            designs and brand messages to life.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">▶</div>
           <h3>Social Media Animation</h3>
-          <p>Attention-grabbing animated content for social media campaigns and digital platforms.</p>
+          <p>
+            Attention-grabbing animated content for social media
+            campaigns and digital platforms.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">◎</div>
           <h3>Logo Animation</h3>
-          <p>Memorable animated logos that give brands a distinctive and professional identity.</p>
+          <p>
+            Memorable animated logos that give brands a distinctive
+            and professional identity.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">▧</div>
           <h3>Illustration</h3>
-          <p>Creative illustrations and visual concepts that communicate ideas with personality.</p>
+          <p>
+            Creative illustrations and visual concepts that
+            communicate ideas with personality.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">◉</div>
           <h3>Commercial Animation</h3>
-          <p>Promotional animation designed to present products, services and business messages.</p>
+          <p>
+            Promotional animation designed to present products,
+            services and business messages.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">◇</div>
           <h3>Product Animation</h3>
-          <p>Engaging product visuals that highlight features, details and benefits.</p>
+          <p>
+            Engaging product visuals that highlight features,
+            details and benefits.
+          </p>
         </div>
 
         <div class="service-card reveal">
           <div class="service-icon">▣</div>
           <h3>Explainer Videos</h3>
-          <p>Clear and engaging videos that simplify complex ideas and explain how things work.</p>
+          <p>
+            Clear and engaging videos that simplify complex ideas
+            and explain how things work.
+          </p>
         </div>
 
       </div>
     </div>
   </section>
-
 
   <!-- PORTFOLIO SECTION -->
 
@@ -1062,23 +1282,84 @@
           <span class="section-label">SELECTED PROJECTS</span>
 
           <h2 class="section-title">
-            Our Creative <span class="gradient-text">Portfolio.</span>
+            Our Creative
+            <span class="gradient-text">Portfolio.</span>
           </h2>
 
           <p class="section-description">
-            Explore a selection of animation and visual projects from Gabriel Visual World.
+            Explore a selection of animation and visual projects
+            from Gabriel Visual World.
           </p>
         </div>
       </div>
 
-      <div class="filters reveal">
-        <button class="filter-btn active" data-filter="all">All Work</button>
-        <button class="filter-btn" data-filter="2d">2D Animation</button>
-        <button class="filter-btn" data-filter="3d">3D Animation</button>
-        <button class="filter-btn" data-filter="motion">Motion Graphics</button>
-        <button class="filter-btn" data-filter="branding">Logo Animation</button>
-        <button class="filter-btn" data-filter="commercial">Commercial</button>
-        <button class="filter-btn" data-filter="social">Social Media</button>
+      <div
+        class="filters reveal"
+        role="group"
+        aria-label="Filter portfolio projects"
+      >
+        <button
+          type="button"
+          class="filter-btn active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All Work
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="2d"
+          aria-pressed="false"
+        >
+          2D Animation
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="3d"
+          aria-pressed="false"
+        >
+          3D Animation
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="motion"
+          aria-pressed="false"
+        >
+          Motion Graphics
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="branding"
+          aria-pressed="false"
+        >
+          Logo Animation
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="commercial"
+          aria-pressed="false"
+        >
+          Commercial
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="social"
+          aria-pressed="false"
+        >
+          Social Media
+        </button>
       </div>
 
       <div class="portfolio-grid">
@@ -1087,12 +1368,22 @@
 
         <article class="portfolio-card reveal" data-category="2d">
           <div class="portfolio-media">
-            <video controls preload="metadata" playsinline poster="2D%20explainer%20animation%20image.jpeg">
-              <source src="2D%20explainer%20animation.mp4" type="video/mp4">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="2D%20explainer%20animation%20image.jpeg"
+            >
+              <source
+                src="2D%20explainer%20animation.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">2D ANIMATION</span>
           </div>
+
           <div class="portfolio-info">
             <h3>2D Explainer Animation</h3>
             <p>Creative storytelling through engaging 2D animation.</p>
@@ -1103,12 +1394,22 @@
 
         <article class="portfolio-card reveal" data-category="3d">
           <div class="portfolio-media">
-            <video controls preload="metadata" playsinline poster="3D%20product%20animation%20image.jpeg">
-              <source src="3D%20product%20animation.mp4" type="video/mp4">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="3D%20product%20animation%20image.jpeg"
+            >
+              <source
+                src="3D%20product%20animation.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">3D ANIMATION</span>
           </div>
+
           <div class="portfolio-info">
             <h3>3D Product Animation</h3>
             <p>Product-focused visuals with depth and detail.</p>
@@ -1119,15 +1420,27 @@
 
         <article class="portfolio-card reveal" data-category="motion">
           <div class="portfolio-media">
-            <video controls preload="metadata" playsinline poster="Motion%20graphics%20image.jpeg">
-              <source src="Motion%20graphics.mp4" type="video/mp4">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="Motion%20graphics%20image.jpeg"
+            >
+              <source
+                src="Motion%20graphics.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">MOTION GRAPHICS</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Motion Graphics</h3>
-            <p>Dynamic designs and movement for powerful communication.</p>
+            <p>
+              Dynamic designs and movement for powerful communication.
+            </p>
           </div>
         </article>
 
@@ -1135,12 +1448,22 @@
 
         <article class="portfolio-card reveal" data-category="branding">
           <div class="portfolio-media">
-            <video controls preload="metadata" playsinline poster="Logo%20animation%20image.jpeg">
-              <source src="Logo%20animation.mp4" type="video/mp4">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="Logo%20animation%20image.jpeg"
+            >
+              <source
+                src="Logo%20animation.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">BRANDING</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Logo Animation</h3>
             <p>Bringing brand identity to life through motion.</p>
@@ -1152,14 +1475,21 @@
         <article class="portfolio-card reveal" data-category="commercial">
           <div class="portfolio-media">
             <video controls preload="metadata" playsinline>
-              <source src="Commercial%20advertisements.mp4" type="video/mp4">
+              <source
+                src="Commercial%20advertisements.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">COMMERCIAL</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Commercial Advertisements</h3>
-            <p>Promotional visuals created to communicate brand messages.</p>
+            <p>
+              Promotional visuals created to communicate brand messages.
+            </p>
           </div>
         </article>
 
@@ -1167,15 +1497,27 @@
 
         <article class="portfolio-card reveal" data-category="social">
           <div class="portfolio-media">
-            <video controls preload="metadata" playsinline poster="Social%20media%20animations%20image.jpeg">
-              <source src="Social%20media%20animations.mp4" type="video/mp4">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="Social%20media%20animations%20image.jpeg"
+            >
+              <source
+                src="Social%20media%20animations.mp4"
+                type="video/mp4"
+              >
               Your browser does not support video playback.
             </video>
+
             <span class="media-tag">SOCIAL MEDIA</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Social Media Animations</h3>
-            <p>Animated content for digital audiences and social platforms.</p>
+            <p>
+              Animated content for digital audiences and social platforms.
+            </p>
           </div>
         </article>
 
@@ -1183,9 +1525,15 @@
 
         <article class="portfolio-card reveal" data-category="2d">
           <div class="portfolio-media">
-            <img src="2D%20explainer%20animation%20image.jpeg" alt="2D explainer animation project preview" loading="lazy">
+            <img
+              src="2D%20explainer%20animation%20image.jpeg"
+              alt="2D explainer animation project preview"
+              loading="lazy"
+            >
+
             <span class="media-tag">PROJECT PREVIEW</span>
           </div>
+
           <div class="portfolio-info">
             <h3>2D Animation Artwork</h3>
             <p>A closer look at our 2D animation visual work.</p>
@@ -1196,9 +1544,15 @@
 
         <article class="portfolio-card reveal" data-category="3d">
           <div class="portfolio-media">
-            <img src="3D%20product%20animation%20image.jpeg" alt="3D product animation project preview" loading="lazy">
+            <img
+              src="3D%20product%20animation%20image.jpeg"
+              alt="3D product animation project preview"
+              loading="lazy"
+            >
+
             <span class="media-tag">PROJECT PREVIEW</span>
           </div>
+
           <div class="portfolio-info">
             <h3>3D Product Artwork</h3>
             <p>Visual presentation of product animation work.</p>
@@ -1209,9 +1563,15 @@
 
         <article class="portfolio-card reveal" data-category="branding">
           <div class="portfolio-media">
-            <img src="Logo%20animation%20image.jpeg" alt="Logo animation project preview" loading="lazy">
+            <img
+              src="Logo%20animation%20image.jpeg"
+              alt="Logo animation project preview"
+              loading="lazy"
+            >
+
             <span class="media-tag">PROJECT PREVIEW</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Brand Identity Artwork</h3>
             <p>Creative visual presentation for brand identity.</p>
@@ -1222,9 +1582,15 @@
 
         <article class="portfolio-card reveal" data-category="motion">
           <div class="portfolio-media">
-            <img src="Motion%20graphics%20image.jpeg" alt="Motion graphics project preview" loading="lazy">
+            <img
+              src="Motion%20graphics%20image.jpeg"
+              alt="Motion graphics project preview"
+              loading="lazy"
+            >
+
             <span class="media-tag">PROJECT PREVIEW</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Motion Design Artwork</h3>
             <p>Visual design created for motion graphics projects.</p>
@@ -1235,9 +1601,15 @@
 
         <article class="portfolio-card reveal" data-category="social">
           <div class="portfolio-media">
-            <img src="Social%20media%20animations%20image.jpeg" alt="Social media animation project preview" loading="lazy">
+            <img
+              src="Social%20media%20animations%20image.jpeg"
+              alt="Social media animation project preview"
+              loading="lazy"
+            >
+
             <span class="media-tag">PROJECT PREVIEW</span>
           </div>
+
           <div class="portfolio-info">
             <h3>Social Media Artwork</h3>
             <p>Creative visual content for online audiences.</p>
@@ -1248,17 +1620,17 @@
     </div>
   </section>
 
+  <!-- SHOWREEL: ALL THREE VIDEO SAMPLES TOGETHER -->
 
-  <!-- SHOWREEL -->
-
-  <section class="section showreel-section">
+  <section class="section showreel-section" id="video-samples">
     <div class="container">
 
       <div class="section-heading reveal" style="text-align:center;">
         <span class="section-label">WATCH OUR WORK</span>
 
         <h2 class="section-title">
-          The World of <span class="gradient-text">Visual Storytelling.</span>
+          The World of
+          <span class="gradient-text">Visual Storytelling.</span>
         </h2>
 
         <p class="section-description" style="margin:auto;">
@@ -1266,16 +1638,88 @@
         </p>
       </div>
 
-      <div class="showreel-wrap reveal">
-        <video controls preload="metadata" playsinline>
-          <source src="sample.mp4" type="video/mp4">
-          Your browser does not support video playback.
-        </video>
-      </div>
+      <div class="video-samples-grid">
 
+        <!-- VIDEO SAMPLE 1: me.webm -->
+
+        <article class="portfolio-card video-sample-card reveal">
+          <div class="portfolio-media">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              aria-label="Video Sample 1: Creative Animation Sample"
+            >
+              <source src="me.webm" type="video/webm">
+              Your browser does not support video playback.
+            </video>
+
+            <span class="media-tag">VIDEO SAMPLE 1</span>
+          </div>
+
+          <div class="portfolio-info">
+            <h3>Creative Animation Sample</h3>
+            <p>
+              A selected visual storytelling project from
+              Gabriel Visual World.
+            </p>
+          </div>
+        </article>
+
+        <!-- VIDEO SAMPLE 2: sample.mp4 -->
+
+        <article class="portfolio-card video-sample-card reveal">
+          <div class="portfolio-media">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              aria-label="Video Sample 2: Studio Showreel"
+            >
+              <source src="sample.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+
+            <span class="media-tag">VIDEO SAMPLE 2</span>
+          </div>
+
+          <div class="portfolio-info">
+            <h3>Studio Showreel</h3>
+            <p>
+              Experience creativity, movement and imagination
+              in our showreel.
+            </p>
+          </div>
+        </article>
+
+        <!-- VIDEO SAMPLE 3: me 1.webm -->
+
+        <article class="portfolio-card video-sample-card reveal">
+          <div class="portfolio-media">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              aria-label="Video Sample 3: Animation and Motion Sample"
+            >
+              <source src="me%201.webm" type="video/webm">
+              Your browser does not support video playback.
+            </video>
+
+            <span class="media-tag">VIDEO SAMPLE 3</span>
+          </div>
+
+          <div class="portfolio-info">
+            <h3>Animation &amp; Motion Sample</h3>
+            <p>
+              Another example of creative work and visual production.
+            </p>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
-
 
   <!-- OUR PROCESS -->
 
@@ -1286,11 +1730,13 @@
         <span class="section-label">HOW WE WORK</span>
 
         <h2 class="section-title">
-          From Idea to <span class="gradient-text">Animation.</span>
+          From Idea to
+          <span class="gradient-text">Animation.</span>
         </h2>
 
         <p class="section-description">
-          Every great visual begins with an idea. We turn that idea into a finished creative experience.
+          Every great visual begins with an idea.
+          We turn that idea into a finished creative experience.
         </p>
       </div>
 
@@ -1299,31 +1745,42 @@
         <div class="process-card reveal">
           <div class="process-number">01</div>
           <h3>Discovery</h3>
-          <p>We understand your vision, goals, audience and project requirements.</p>
+          <p>
+            We understand your vision, goals, audience
+            and project requirements.
+          </p>
         </div>
 
         <div class="process-card reveal">
           <div class="process-number">02</div>
           <h3>Creative Planning</h3>
-          <p>We develop the creative direction and plan how your idea will come to life.</p>
+          <p>
+            We develop the creative direction and plan
+            how your idea will come to life.
+          </p>
         </div>
 
         <div class="process-card reveal">
           <div class="process-number">03</div>
           <h3>Production</h3>
-          <p>We create the animation, motion graphics and visual elements for your project.</p>
+          <p>
+            We create the animation, motion graphics
+            and visual elements for your project.
+          </p>
         </div>
 
         <div class="process-card reveal">
           <div class="process-number">04</div>
           <h3>Final Delivery</h3>
-          <p>We finalize your project and deliver the completed visual experience.</p>
+          <p>
+            We finalize your project and deliver
+            the completed visual experience.
+          </p>
         </div>
 
       </div>
     </div>
   </section>
-
 
   <!-- CALL TO ACTION -->
 
@@ -1333,7 +1790,8 @@
       <span class="section-label">YOUR VISION. OUR CREATIVITY.</span>
 
       <h2>
-        Ready to Bring Your Ideas <span class="gradient-text">to Life?</span>
+        Ready to Bring Your Ideas
+        <span class="gradient-text">to Life?</span>
       </h2>
 
       <p>
@@ -1341,13 +1799,15 @@
         Tell us about your next project.
       </p>
 
-      <a href="mailto:gabrielvisualworld@gmail.com?subject=Project%20Enquiry%20-%20Gabriel%20Visual%20World" class="btn btn-primary">
+      <a
+        href="mailto:gabrielvisualworld@gmail.com?subject=Project%20Enquiry%20-%20Gabriel%20Visual%20World"
+        class="btn btn-primary"
+      >
         Start a Project ↗
       </a>
 
     </div>
   </section>
-
 
   <!-- CONTACT SECTION -->
 
@@ -1358,7 +1818,8 @@
         <span class="section-label">GET IN TOUCH</span>
 
         <h2 class="section-title">
-          Let's Create Something <span class="gradient-text">Amazing.</span>
+          Let's Create Something
+          <span class="gradient-text">Amazing.</span>
         </h2>
 
         <p class="section-description">
@@ -1390,45 +1851,100 @@
 
             <div class="contact-item">
               <small>YOUTUBE CHANNEL</small>
-              <a href="https://www.youtube.com/channel/UCiV5E_ZTD1hPPXmY5ZA3A7w" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://www.youtube.com/channel/UCiV5E_ZTD1hPPXmY5ZA3A7w"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Visit Gabriel Visual World on YouTube ↗
               </a>
             </div>
 
             <div class="contact-item">
               <small>FACEBOOK PROFILE</small>
-              <a href="https://web.facebook.com/profile.php?id=61597665252323" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://web.facebook.com/profile.php?id=61597665252323"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Connect with us on Facebook ↗
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <small>TIKTOK</small>
+              <a
+                href="https://www.tiktok.com/@gabrielvisualworld"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Follow Gabriel Visual World on TikTok ↗
               </a>
             </div>
 
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contactForm">
+        <form
+          class="contact-form reveal"
+          id="contactForm"
+          action="https://formspree.io/f/xeakpbdk"
+          method="POST"
+        >
 
-          <h3 style="font-family:'Outfit',sans-serif;font-size:23px;margin-bottom:22px;">
+          <h3
+            style="font-family:'Outfit',sans-serif;font-size:23px;margin-bottom:22px;"
+          >
             Send a Project Enquiry
           </h3>
 
+          <input
+            type="hidden"
+            name="_subject"
+            value="New project enquiry - Gabriel Visual World"
+          >
+
           <div class="form-group">
             <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+            >
           </div>
 
           <div class="form-group">
             <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            >
           </div>
 
           <div class="form-group">
             <label for="subject">Project Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="What is your project about?" required>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="What is your project about?"
+              required
+            >
           </div>
 
           <div class="form-group">
             <label for="message">Project Details</label>
-            <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell us about your project..."
+              required
+            ></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary">
@@ -1436,8 +1952,7 @@
           </button>
 
           <p class="form-note">
-            This form opens your email application with your message prepared.
-            It does not send messages directly from the website.
+            Your enquiry will be sent securely through our website contact form.
           </p>
 
         </form>
@@ -1446,6 +1961,192 @@
     </div>
   </section>
 
+  <!-- CLIENT REVIEWS -->
+
+  <section class="section review-policy-section" id="reviews">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-label">CLIENT FEEDBACK</span>
+
+        <h2 class="section-title">
+          Your Experience
+          <span class="gradient-text">Matters.</span>
+        </h2>
+
+        <p class="section-description">
+          If we have worked together, I would appreciate hearing
+          about your experience. Your feedback helps
+          Gabriel Visual World continue to improve.
+        </p>
+      </div>
+
+      <div class="review-policy-grid">
+
+        <div class="review-card reveal">
+          <h3>Leave a Review</h3>
+
+          <p class="review-intro">
+            Share a genuine review about your project
+            and the service you received.
+          </p>
+
+          <form
+            class="review-form"
+            action="https://formspree.io/f/xeakpbdk"
+            method="POST"
+          >
+
+            <input
+              type="hidden"
+              name="_subject"
+              value="New client review - Gabriel Visual World"
+            >
+
+            <div class="form-group">
+              <label for="review-name">Your Name</label>
+              <input
+                id="review-name"
+                type="text"
+                name="Client name"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="review-email">Your Email</label>
+              <input
+                id="review-email"
+                type="email"
+                name="Client email"
+                placeholder="Enter your email address"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="review-rating">Your Rating</label>
+
+              <select id="review-rating" name="Rating" required>
+                <option value="">Select a rating</option>
+                <option value="5 stars">★★★★★ - Excellent</option>
+                <option value="4 stars">★★★★ - Very good</option>
+                <option value="3 stars">★★★ - Good</option>
+                <option value="2 stars">★★ - Fair</option>
+                <option value="1 star">★ - Needs improvement</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-message">Your Review</label>
+              <textarea
+                id="review-message"
+                name="Review"
+                placeholder="Tell us about your experience..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Submit Review ↗
+            </button>
+
+            <p class="review-note">
+              Reviews are sent to the studio for review before being
+              published on the website. Please do not include private
+              or sensitive information.
+            </p>
+
+          </form>
+        </div>
+
+        <!-- WORKING POLICIES -->
+
+        <div class="policy-card reveal" id="policies">
+          <h3>Our Working Policies</h3>
+
+          <p>
+            Clear expectations help every project run smoothly.
+            These guidelines apply unless a different agreement
+            is confirmed in writing.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Order / Project Policy:</strong>
+              A project begins after the brief, deliverables, price
+              and estimated timeline have been discussed and approved.
+            </li>
+
+            <li>
+              <strong>Payment Policy:</strong>
+              Unless otherwise agreed in writing, a 50% deposit is
+              required before work begins. The remaining balance is
+              due before final, watermark-free delivery.
+            </li>
+
+            <li>
+              <strong>Revisions Policy:</strong>
+              The agreed number of revisions is included in the project
+              price. Major changes to an approved concept or brief may
+              require extra time and payment.
+            </li>
+
+            <li>
+              <strong>Approval Policy:</strong>
+              Clients should review drafts and provide clear,
+              consolidated feedback. Delayed feedback or missing
+              materials may affect the delivery date.
+            </li>
+
+            <li>
+              <strong>Cancellation &amp; Refund Policy:</strong>
+              If a client cancels after work has started, payment
+              for work already completed and approved project expenses
+              may be retained. Any eligible refund will be discussed
+              based on the work completed and the agreement.
+            </li>
+
+            <li>
+              <strong>Delivery Policy:</strong>
+              Final files are delivered in the formats agreed before
+              production. Editable/source files are not included
+              unless specifically agreed.
+            </li>
+
+            <li>
+              <strong>Usage &amp; Rights Policy:</strong>
+              Once full payment is received, the client may use
+              the final deliverables for the agreed purpose.
+              Third-party assets remain subject to their original licences.
+            </li>
+
+            <li>
+              <strong>Communication Policy:</strong>
+              Project details, approvals and important changes
+              should be confirmed in writing through the agreed
+              communication channel.
+            </li>
+
+            <li>
+              <strong>Privacy Policy:</strong>
+              Client contact details and project information are used
+              to respond to enquiries and complete the requested work.
+              They are not intentionally shared except where needed
+              to provide the service or where required by law.
+            </li>
+          </ul>
+
+          <p class="policy-disclaimer">
+            These are general studio guidelines, not legal advice.
+            A written project quotation or agreement may set different
+            terms and will take priority for that project.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
 
@@ -1458,7 +2159,8 @@
         </div>
 
         <p class="footer-copy">
-          © <span id="year"></span> Gabriel Visual World. All Rights Reserved.
+          © <span id="year"></span>
+          Gabriel Visual World. All Rights Reserved.
         </p>
 
         <p class="footer-copy" style="margin-top:6px;">
@@ -1479,18 +2181,48 @@
         <a href="#services">Services</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
-        <a href="https://www.youtube.com/channel/UCiV5E_ZTD1hPPXmY5ZA3A7w" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <a href="https://web.facebook.com/profile.php?id=61597665252323" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+
+        <a
+          href="https://www.youtube.com/channel/UCiV5E_ZTD1hPPXmY5ZA3A7w"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube ↗
+        </a>
+
+        <a
+          href="https://web.facebook.com/profile.php?id=61597665252323"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Facebook ↗
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@gabrielvisualworld"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          TikTok ↗
+        </a>
+
+        <a href="#reviews">Reviews</a>
+        <a href="#policies">Policies</a>
       </div>
 
     </div>
   </footer>
 
-
   <!-- BACK TO TOP BUTTON -->
 
-  <a href="#home" class="back-top" id="backTop" aria-label="Back to top">↑</a>
-
+  <a
+    href="#home"
+    class="back-top"
+    id="backTop"
+    aria-label="Back to top"
+  >
+    ↑
+  </a>
 
   <!-- JAVASCRIPT -->
 
@@ -1500,115 +2232,125 @@
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
+    function closeMenu() {
+      navLinks.classList.remove("open");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+      menuToggle.textContent = "☰";
+    }
+
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
+
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
     document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
+      link.addEventListener("click", closeMenu);
     });
 
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        navLinks.classList.contains("open")
+      ) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
 
     // PORTFOLIO FILTERS
+    // These only affect cards inside the Portfolio section.
 
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const portfolioCards = document.querySelectorAll(".portfolio-card");
+    const filterButtons = document.querySelectorAll(
+      "#portfolio .filter-btn"
+    );
+
+    const portfolioCards = document.querySelectorAll(
+      "#portfolio .portfolio-card"
+    );
 
     filterButtons.forEach(button => {
       button.addEventListener("click", () => {
+        filterButtons.forEach(btn => {
+          const isActive = btn === button;
 
-        filterButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
 
         const filter = button.dataset.filter;
 
         portfolioCards.forEach(card => {
-          const category = card.dataset.category;
+          const isHidden =
+            filter !== "all" &&
+            card.dataset.category !== filter;
 
-          if (filter === "all" || category === filter) {
-            card.classList.remove("hidden");
-          } else {
-            card.classList.add("hidden");
+          card.classList.toggle("hidden", isHidden);
+
+          if (isHidden) {
+            card.querySelectorAll("video").forEach(video => {
+              video.pause();
+            });
           }
         });
-
       });
     });
-
 
     // SCROLL REVEAL ANIMATION
 
     const revealElements = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12
+        }
+      );
+
+      revealElements.forEach(element => {
+        element.classList.add("reveal-pending");
+        observer.observe(element);
       });
-
-      revealElements.forEach(element => observer.observe(element));
-    } else {
-      revealElements.forEach(element => element.classList.add("visible"));
     }
-
 
     // BACK TO TOP BUTTON
 
     const backTop = document.getElementById("backTop");
 
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 500) {
-        backTop.classList.add("show");
-      } else {
-        backTop.classList.remove("show");
-      }
-    });
+    function updateBackTop() {
+      backTop.classList.toggle("show", window.scrollY > 500);
+    }
 
+    window.addEventListener(
+      "scroll",
+      updateBackTop,
+      { passive: true }
+    );
+
+    updateBackTop();
 
     // AUTOMATIC FOOTER YEAR
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-
-    // CONTACT FORM
-
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-
-      event.preventDefault();
-
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const subject = document.getElementById("subject").value.trim();
-      const message = document.getElementById("message").value.trim();
-
-      const emailSubject = encodeURIComponent(
-        "Website Project Enquiry: " + subject
-      );
-
-      const emailBody = encodeURIComponent(
-        "Hello Gabriel Visual World,\n\n" +
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n\n" +
-        "Project Details:\n" + message
-      );
-
-      window.location.href =
-        "mailto:gabrielvisualworld@gmail.com?subject=" +
-        emailSubject + "&body=" + emailBody;
-
-    });
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
 
 </body>
